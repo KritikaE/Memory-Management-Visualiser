@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Management Visualiser</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Memory Management Visualiser</h1>
+            <p>OS Mini-Project: Simulating Memory Allocation Algorithms</p>
+        </header>
+
+        <main>
+            <!-- Controls Section -->
+            <section class="controls panel">
+                <h2>Configuration</h2>
+                
+                <div class="form-group">
+                    <label for="blockSizes">Memory Blocks (comma separated sizes)</label>
+                    <input type="text" id="blockSizes" placeholder="e.g., 100, 500, 200, 300, 600" value="100, 500, 200, 300, 600">
+                    <small>Represents available memory partitions.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="processSizes">Processes (comma separated sizes)</label>
+                    <input type="text" id="processSizes" placeholder="e.g., 212, 417, 112, 426" value="212, 417, 112, 426">
+                    <small>Processes requesting memory allocation.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <option value="firstFit">First Fit</option>
+                        <option value="bestFit">Best Fit</option>
+                        <option value="worstFit">Worst Fit</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="allocateBtn" class="btn primary">Allocate Memory</button>
+                    <button id="resetBtn" class="btn secondary">Reset</button>
+                </div>
+            </section>
+
+            <!-- Output / Visualization Section -->
+            <section class="output-area">
+                <div class="panel visualization">
+                    <h2>Memory Blocks Visualization</h2>
+                    <div class="legend">
+                        <span class="legend-item"><span class="box free"></span> Free Space</span>
+                        <span class="legend-item"><span class="box allocated"></span> Allocated space inside block</span>
+                        <span class="legend-item"><span class="box fragmentation"></span> Internal Fragmentation</span>
+                    </div>
+                    <!-- Dynamically generated memory blocks will appear here -->
+                    <div id="memoryBlocksContainer" class="blocks-container">
+                        <p class="placeholder-text">Click "Allocate Memory" to visualize.</p>
+                    </div>
+                </div>
+
+                <div class="panel log-panel">
+                    <h2>Allocation Result Log</h2>
+                    <!-- Allocation text logs will appear here -->
+                    <div id="logContainer" class="log-container">
+                        <p class="placeholder-text">Run the simulation to see results.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

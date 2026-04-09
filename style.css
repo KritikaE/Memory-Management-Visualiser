@@ -1,0 +1,289 @@
+:root {
+    --bg-color: #f4f7fb;
+    --text-color: #2c3e50;
+    --panel-bg: #ffffff;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --secondary-color: #e2e8f0;
+    --secondary-hover: #cbd5e1;
+    --border-color: #e2e8f0;
+    
+    /* Visualization colors */
+    --block-free-bg: #e0f2fe;
+    --block-free-border: #7dd3fc;
+    --block-used-bg: #0ea5e9;
+    --block-used-border: #0284c7;
+    --fragmentation-bg: #fca5a5;
+    --error-color: #ef4444;
+    --success-color: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+.panel h2 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: #0f172a;
+}
+
+/* Controls */
+.controls .form-group {
+    margin-bottom: 16px;
+}
+
+.controls label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.controls input[type="text"],
+.controls select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background-color: #f8fafc;
+}
+
+.controls input[type="text"]:focus,
+.controls select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background-color: #fff;
+}
+
+.controls small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn.secondary {
+    background-color: var(--secondary-color);
+    color: #334155;
+}
+
+.btn.secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* Output Layout */
+.output-area {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .output-area {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Visualizations */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-item .box {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.box.free { background: var(--block-free-bg); border: 1px solid var(--block-free-border); }
+.box.allocated { background: var(--block-used-bg); border: 1px solid var(--block-used-border); }
+.box.fragmentation { background: var(--fragmentation-bg); border: 1px solid #ef4444; }
+
+.blocks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 200px;
+}
+
+/* Individual Memory Block */
+.memory-block {
+    position: relative;
+    width: 100%;
+    background-color: var(--block-free-bg);
+    border: 2px dashed var(--block-free-border);
+    border-radius: 8px;
+    height: 60px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.memory-block .block-label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0369a1;
+    z-index: 10;
+    text-shadow: 0px 0px 3px rgba(255,255,255,0.8);
+}
+
+.memory-block .fragmentation-label {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: #b91c1c;
+    z-index: 10;
+    font-weight: 600;
+    text-shadow: 0px 0px 3px rgba(255,255,255,0.8);
+}
+
+/* Allocated Portion inside Block */
+.allocated-chunk {
+    background-color: var(--block-used-bg);
+    border-right: 2px solid var(--block-used-border);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1) inset;
+}
+
+/* When the block has some allocation but not full */
+.memory-block.has-fragmentation {
+    background-color: var(--fragmentation-bg);
+    border-color: #ef4444;
+}
+
+/* Logs */
+.log-container {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+    height: calc(100% - 60px);
+    overflow-y: auto;
+    min-height: 200px;
+    border: 1px solid var(--border-color);
+}
+
+.log-entry {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: white;
+    border-left: 4px solid var(--secondary-color);
+    font-size: 0.95rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.log-entry.success { border-left-color: var(--success-color); }
+.log-entry.error { border-left-color: var(--error-color); }
+
+.placeholder-text {
+    color: #94a3b8;
+    text-align: center;
+    font-style: italic;
+    margin-top: 2rem;
+}
